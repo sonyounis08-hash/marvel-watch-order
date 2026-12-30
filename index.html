@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خريطة ترتيب مشاهدة أفلام مارفل | MCU Watch Order (2008–2026)</title>
+  <meta name="description" content="دليل وخريطة تفاعلية لترتيب مشاهدة أفلام مارفل (38 فيلمًا من Iron Man حتى Avengers: Doomsday) مع تاريخ نزول كل فيلم في السينما وميزة حفظ التقدّم." />
+  <meta property="og:title" content="خريطة ترتيب مشاهدة أفلام مارفل — MCU Watch Order" />
+  <meta property="og:description" content="رتّب مشاهدتك لأفلام مارفل من غير حرق ولا لخبطة — 38 فيلمًا مع تواريخ النزول الرسمية وحفظ التقدّم تلقائيًا." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0e0f12" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c8102e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Reading Progress Strip -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Minimal Navigation Bar -->
+  <nav class="topbar" aria-label="التنقل السريع">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="العودة للأعلى">
+        <span class="brand-mark" dir="ltr">MARVEL</span>
+        <span class="brand-text">خريطة المشاهدة</span>
+      </a>
+
+      <div class="topbar-links" id="stage-nav">
+        <a href="#stage-1" class="nav-link">1. البداية</a>
+        <a href="#stage-2" class="nav-link">2. التوسع</a>
+        <a href="#stage-3" class="nav-link">3. اللانهاية</a>
+        <a href="#stage-4" class="nav-link">4. الأكوان</a>
+        <a href="#stage-5" class="nav-link">5. الأحدث</a>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="marvel_watch_order.pdf" download class="btn btn-ghost btn-sm" id="download-pdf-btn" title="تحميل نسخة PDF للطباعة">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="hide-xs">PDF</span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-icon" id="theme-toggle" aria-label="تبديل المظهر الفاتح أو الداكن" title="تبديل المظهر">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">دليل السينما • 2008 – 2026</p>
+        <h1 class="hero-title">خريطة وترتيب مشاهدة أفلام مارفل</h1>
+        <p class="hero-lead">
+          فهمت قصدك تمامًا: أنت مش عايز ترتيب «الأحداث جوه القصة» اللي ممكن يحرق عليك أو يربط حاجات متأخرة ببعض، أنت عايز الترتيب الأفضل للمشاهدة (<span class="en-inline">Watch Order</span>) عشان تفهم كل فيلم في وقته وتستمتع بالحبكة والمفاجآت من غير لخبطة.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#watch-list" class="btn btn-primary" id="start-watching-btn">
+            ابدأ المتابعة الآن
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </a>
+          <a href="marvel_watch_order.pdf" download class="btn btn-secondary">
+            تحميل ورقة PDF للطباعة
+          </a>
+          <button type="button" class="btn btn-outline no-print" id="hero-print-btn">
+            طباعة الصفحة
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Progress + Next Up Panel -->
+      <aside class="hero-panel" aria-label="تقدّمك والفيلم القادم">
+        <div class="progress-summary">
+          <div>
+            <span class="panel-label">تقدّمك في المشاهدة</span>
+            <div class="progress-numbers">
+              <span id="progress-count" class="tabnum">0</span>
+              <span class="progress-total tabnum">/ 38 فيلم</span>
+            </div>
+          </div>
+          <div class="progress-ring-wrap" aria-hidden="true">
+            <svg class="progress-ring" viewBox="0 0 64 64">
+              <circle class="ring-track" cx="32" cy="32" r="27" />
+              <circle class="ring-fill" id="ring-fill" cx="32" cy="32" r="27" stroke-dasharray="169.646" stroke-dashoffset="169.646" />
+            </svg>
+            <span class="ring-pct tabnum" id="progress-pct">0%</span>
+          </div>
+        </div>
+
+        <div class="next-up-box" id="next-up-box">
+          <div class="next-up-meta">
+            <span class="panel-label">الفيلم الجاي عليك</span>
+            <span class="next-up-date tabnum" id="next-up-date">2 مايو 2008</span>
+          </div>
+          <div class="next-up-title en-inline" id="next-up-title">Iron Man</div>
+          <p class="next-up-note" id="next-up-note">الأساس اللي بدأ بيه كل حاجة.</p>
+          <button type="button" class="next-up-action" id="mark-next-btn">
+            ✓ علّم إني شوفته
+          </button>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Why Watch Order Differs Section -->
+    <section class="compare-section" aria-labelledby="compare-heading">
+      <h2 id="compare-heading" class="section-heading">ليه ترتيب المشاهدة مختلف عن ترتيب الأحداث؟</h2>
+      <div class="compare-grid">
+        <article class="compare-card compare-chrono">
+          <div class="compare-card-top">
+            <h3>ترتيب الأحداث</h3>
+            <span class="en-tag" dir="ltr">Chronological</span>
+          </div>
+          <p>
+            بيحط أفلام زي <strong class="en-inline">Captain Marvel</strong> أو <strong class="en-inline">Black Widow</strong> بدري جدًا، وده أحيانًا بيحرق مفاجآت أو إشارات لأفلام نزلت قبلها.
+          </p>
+        </article>
+        <article class="compare-card compare-watch">
+          <div class="compare-card-top">
+            <h3>ترتيب المشاهدة</h3>
+            <span class="en-tag en-tag-accent" dir="ltr">Release / Recommended Watch Order</span>
+          </div>
+          <p>
+            بيخليك تفهم «النكتة، التلميح، ومشهد ما بعد التتر» في مكانه الصح، خصوصًا في ملحمة اللانهاية وبعدها الأكوان المتعددة.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Watch List Section -->
+    <section class="watchlist-section" id="watch-list" aria-labelledby="watchlist-heading">
+      <div class="watchlist-head">
+        <div>
+          <h2 id="watchlist-heading" class="section-heading">الترتيب المقترح للمشاهدة (عشان تفهم كل فيلم صح)</h2>
+          <p class="section-sub">اضغط على أي فيلم لتحديد إنك شاهدته — تقدّمك بيتحفظ تلقائيًا في متصفحك. تواريخ النزول حسب العرض السينمائي الأمريكي الرسمي.</p>
+        </div>
+        <button type="button" class="btn btn-subtle btn-sm no-print" id="reset-btn">
+          تصفير العلامات
+        </button>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <div class="toolbar no-print" role="region" aria-label="أدوات البحث والفلترة">
+        <div class="filter-pills" id="filter-pills">
+          <button type="button" class="filter-pill is-active" data-filter="all">الكل <span class="pill-count tabnum">38</span></button>
+          <button type="button" class="filter-pill" data-filter="unwatched">لسه ماشوفتهوش <span class="pill-count tabnum" id="count-unwatched">38</span></button>
+          <button type="button" class="filter-pill" data-filter="watched">شوفته <span class="pill-count tabnum" id="count-watched">0</span></button>
+          <button type="button" class="filter-pill" data-filter="key">محطات رئيسية <span class="pill-count tabnum">5</span></button>
+          <button type="button" class="filter-pill" data-filter="stage-1">1. البداية</button>
+          <button type="button" class="filter-pill" data-filter="stage-2">2. التوسع</button>
+          <button type="button" class="filter-pill" data-filter="stage-3">3. اللانهاية</button>
+          <button type="button" class="filter-pill" data-filter="stage-4">4. الأكوان</button>
+          <button type="button" class="filter-pill" data-filter="stage-5">5. الأحدث</button>
+        </div>
+
+        <label class="search-field" for="search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="search-input" placeholder="ابحث باسم الفيلم أو السنة..." autocomplete="off" />
+        </label>
+      </div>
+
+      <!-- Stages Timeline Container -->
+      <div id="stages-root" class="stages-root"></div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">مفيش أفلام مطابقة لبحثك أو الفلتر الحالي.</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="clear-filters-btn">عرض كل الأفلام</button>
+      </div>
+    </section>
+
+    <!-- Helpful Footer Reminder -->
+    <section class="reminder-note" aria-label="تذكير إضافي">
+      <div class="reminder-content">
+        <strong>ملاحظة سريعة:</strong> فيلم <span class="en-inline">Guardians of the Galaxy Vol. 2</span> (تاريخ نزوله <strong>5 مايو 2017</strong>) غير مدرج في قائمتك الأصلية المكونة من 38 فيلمًا — تقدر تضيفه بين <span class="en-inline">Doctor Strange</span> وفيلم <span class="en-inline">Spider-Man: Homecoming</span> لو حابب تشوفه.
+      </div>
+      <div class="reminder-actions no-print">
+        <a href="marvel_watch_order.pdf" download class="btn btn-primary btn-sm">تحميل نسخة PDF</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>خريطة ترتيب مشاهدة أفلام مارفل (2008–2026) • التواريخ حسب العرض السينمائي الرسمي (الولايات المتحدة).</p>
+      <p>تقدّمك يُحفظ محليًا على جهازك فقط — من غير أي حساب أو تسجيل.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Back to top -->
+  <button type="button" id="back-to-top" class="back-to-top no-print" aria-label="العودة لأعلى الصفحة" title="للأعلى">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
