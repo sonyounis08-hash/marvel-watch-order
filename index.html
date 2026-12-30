@@ -114,9 +114,12 @@
           </div>
           <div class="next-up-title en-inline" id="next-up-title">Iron Man</div>
           <p class="next-up-note" id="next-up-note">الأساس اللي بدأ بيه كل حاجة.</p>
-          <button type="button" class="next-up-action" id="mark-next-btn">
-            ✓ علّم إني شوفته
-          </button>
+          <div class="next-up-buttons">
+            <button type="button" class="next-up-play" id="play-next-btn" hidden>▶ تشغيل أوفلاين</button>
+            <button type="button" class="next-up-action" id="mark-next-btn">
+              ✓ علّم إني شوفته
+            </button>
+          </div>
         </div>
       </aside>
     </div>
@@ -155,18 +158,42 @@
           <h2 id="watchlist-heading" class="section-heading">الترتيب المقترح للمشاهدة (عشان تفهم كل فيلم صح)</h2>
           <p class="section-sub">اضغط على أي فيلم لتحديد إنك شاهدته — تقدّمك بيتحفظ تلقائيًا في متصفحك. تواريخ النزول حسب العرض السينمائي الأمريكي الرسمي.</p>
         </div>
-        <button type="button" class="btn btn-subtle btn-sm no-print" id="reset-btn">
-          تصفير العلامات
-        </button>
+        <div class="watchlist-head-actions no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="link-folder-btn" title="اختيار فولدر الأفلام مرة واحدة لمطابقة كل الأفلام تلقائيًا">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            ربط فولدر الأفلام (أوفلاين)
+          </button>
+          <button type="button" class="btn btn-subtle btn-sm" id="export-m3u-btn" title="تصدير قائمة تشغيل VLC للملفات المربوطة" hidden>
+            قائمة VLC (.m3u)
+          </button>
+          <button type="button" class="btn btn-subtle btn-sm" id="reset-btn">
+            تصفير العلامات
+          </button>
+        </div>
+      </div>
+
+      <!-- Offline Local Status Strip -->
+      <div class="offline-strip no-print" id="offline-strip">
+        <div class="offline-strip-info">
+          <span class="offline-dot" id="offline-dot" aria-hidden="true"></span>
+          <span id="offline-status-text">اربط فولدر الأفلام مرة واحدة (أو اضغط «ربط» جنب أي فيلم) عشان تشغله أوفلاين من جهازك من غير نت.</span>
+        </div>
+        <div class="offline-strip-actions">
+          <button type="button" class="link-btn" id="restore-handles-btn" hidden>إعادة تفعيل الملفات المحفوظة</button>
+          <button type="button" class="link-btn link-btn-muted" id="clear-links-btn" hidden>فك ربط الكل</button>
+        </div>
       </div>
 
       <!-- Filter & Search Toolbar -->
       <div class="toolbar no-print" role="region" aria-label="أدوات البحث والفلترة">
         <div class="filter-pills" id="filter-pills">
           <button type="button" class="filter-pill is-active" data-filter="all">الكل <span class="pill-count tabnum">38</span></button>
-          <button type="button" class="filter-pill" data-filter="unwatched">لسه ماشوفتهوش <span class="pill-count tabnum" id="count-unwatched">38</span></button>
+          <button type="button" class="filter-pill" data-filter="unwatched">متبقي <span class="pill-count tabnum" id="count-unwatched">38</span></button>
           <button type="button" class="filter-pill" data-filter="watched">شوفته <span class="pill-count tabnum" id="count-watched">0</span></button>
-          <button type="button" class="filter-pill" data-filter="key">محطات رئيسية <span class="pill-count tabnum">5</span></button>
+          <button type="button" class="filter-pill" data-filter="linked">مربوط <span class="pill-count tabnum" id="count-linked">0</span></button>
+          <button type="button" class="filter-pill" data-filter="key">رئيسية <span class="pill-count tabnum">5</span></button>
           <button type="button" class="filter-pill" data-filter="stage-1">1. البداية</button>
           <button type="button" class="filter-pill" data-filter="stage-2">2. التوسع</button>
           <button type="button" class="filter-pill" data-filter="stage-3">3. اللانهاية</button>
@@ -206,9 +233,90 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>خريطة ترتيب مشاهدة أفلام مارفل (2008–2026) • التواريخ حسب العرض السينمائي الرسمي (الولايات المتحدة).</p>
-      <p>تقدّمك يُحفظ محليًا على جهازك فقط — من غير أي حساب أو تسجيل.</p>
+      <p>تقدّمك وروابطك تُحفظ محليًا على جهازك فقط — الأفلام بتشتغل من جهازك من غير رفع على أي سيرفر.</p>
     </div>
   </footer>
+
+  <!-- Hidden File Inputs (Fallback for Safari / Firefox / Mobile browsers) -->
+  <input type="file" id="hidden-single-file" accept="video/*,.mkv,.mp4,.mov,.m4v,.webm,.avi" hidden />
+  <input type="file" id="hidden-folder-input" webkitdirectory directory multiple accept="video/*,.mkv,.mp4,.mov,.m4v,.webm,.avi" hidden />
+  <input type="file" id="hidden-subtitle-input" accept=".srt,.vtt" hidden />
+
+  <!-- Built-in Offline Video Player Modal -->
+  <div class="modal-backdrop" id="player-modal" hidden role="dialog" aria-modal="true" aria-labelledby="player-movie-title">
+    <div class="modal-panel modal-player">
+      <div class="modal-head">
+        <div class="player-head-info">
+          <span class="player-kicker" id="player-movie-num">#01 • أوفلاين من جهازك</span>
+          <h3 class="player-title en-inline" id="player-movie-title">Iron Man</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-player-btn" aria-label="إغلاق المشغل">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="player-stage">
+        <video id="offline-video" controls playsinline preload="metadata"></video>
+        <div class="player-error" id="player-error" hidden>
+          <p id="player-error-msg">المتصفح مش قادر يفك صيغة الفيديو دي (غالبًا ملف <code>.mkv</code> بكودك غير مدعوم).</p>
+          <p class="player-error-sub">تقدر تحوّله لـ <code>.mp4</code> أو تفتحه مباشرة جوه تطبيق <strong>VLC</strong> من غير نت.</p>
+        </div>
+      </div>
+
+      <div class="player-footer">
+        <div class="player-file-meta">
+          <span class="player-filename en-inline" id="player-filename">Iron.Man.2008.mp4</span>
+          <span class="player-resume-hint" id="player-resume-hint"></span>
+        </div>
+        <div class="player-controls-row">
+          <button type="button" class="btn btn-subtle btn-sm" id="load-sub-btn">+ ترجمة (SRT / VTT)</button>
+          <button type="button" class="btn btn-subtle btn-sm" id="player-relink-btn">تغيير الملف</button>
+          <button type="button" class="btn btn-primary btn-sm" id="player-toggle-watched-btn">✓ علّم إني شوفته</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Link / Per-Movie Linking Modal -->
+  <div class="modal-backdrop" id="link-modal" hidden role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+    <div class="modal-panel modal-link">
+      <div class="modal-head">
+        <div>
+          <span class="player-kicker" id="link-modal-sub">ربط فيلم للمشاهدة أوفلاين</span>
+          <h3 class="player-title en-inline" id="link-modal-title">Iron Man</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-link-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="link-modal-body">
+        <div class="link-option-card">
+          <h4>1. اختيار الملف من جهازك (تشغيل أوفلاين)</h4>
+          <p>هيفتح لك المعرض أو مدير الملفات عشان تختار الفيديو، ويشتغل مباشرة من غير ما يستهلك باقة أو إنترنت.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="modal-pick-file-btn">اختيار فيديو من الجهاز</button>
+          <div class="linked-file-info" id="modal-linked-info" hidden>
+            <span>الملف المربوط: <strong class="en-inline" id="modal-linked-name"></strong></span>
+            <button type="button" class="link-btn link-btn-danger" id="modal-unlink-file-btn">فك الربط</button>
+          </div>
+        </div>
+
+        <div class="link-option-card">
+          <h4>2. أو ضيف رابط مخصص (اختياري)</h4>
+          <p>لو عندك رابط مباشر على سيرفر منزلي / Jellyfin / Google Drive / أو رابط VLC، الصقه هنا وهيظهر زر «فتح الرابط» جنب الفيلم.</p>
+          <div class="custom-url-row">
+            <input type="url" id="custom-url-input" dir="ltr" placeholder="https://... أو vlc://..." />
+            <button type="button" class="btn btn-secondary btn-sm" id="save-custom-url-btn">حفظ</button>
+          </div>
+          <button type="button" class="link-btn link-btn-danger" id="remove-custom-url-btn" hidden>مسح الرابط المخصص</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
